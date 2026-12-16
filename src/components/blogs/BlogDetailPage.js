@@ -86,19 +86,6 @@ export default function BlogDetailPage({ slug }) {
 
   const content = useMemo(() => processContent(blog?.content), [blog?.content]);
 
-  const formattedDate = useMemo(() => {
-    const raw = blog?.published_at || blog?.created_at;
-    if (!raw) return null;
-    try {
-      return new Date(raw).toLocaleDateString(
-        language === "ru" ? "ru-RU" : language === "en" ? "en-GB" : "az-Latn-AZ",
-        { day: "numeric", month: "long", year: "numeric" },
-      );
-    } catch {
-      return null;
-    }
-  }, [blog?.published_at, blog?.created_at, language]);
-
   if (notFound) {
     return <NotFoundPage />;
   }
@@ -154,11 +141,6 @@ export default function BlogDetailPage({ slug }) {
 
             <div className="flex w-full min-w-0 flex-1 flex-col gap-8">
               <div className="flex flex-col gap-3">
-                {formattedDate && (
-                  <time className="text-xs font-medium uppercase tracking-wider text-zinc-400">
-                    {formattedDate}
-                  </time>
-                )}
                 <h1 className="text-2xl font-bold leading-8 text-foreground sm:text-[32px] sm:leading-10">
                   {blog.title}
                 </h1>
